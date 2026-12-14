@@ -60,7 +60,7 @@ h1:focus, h2:focus { outline: none; }
 .rotulo {
   font-family: "Antonio";
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--gris);
@@ -95,7 +95,7 @@ h1:focus, h2:focus { outline: none; }
   gap: 0.6rem;
   min-height: 3rem;
   padding: 0.5rem 0.7rem;
-  border: 1.5px solid #d6cfc8;
+  border: 1.5px solid #d9d3cb;
   border-radius: 8px;
   background: #fff;
   cursor: pointer;
@@ -117,7 +117,7 @@ h1:focus, h2:focus { outline: none; }
   color: var(--tinta);
   font-size: 1rem;
 }
-.ayuda { margin: 0.45rem 0 0; font-size: 0.92rem; color: var(--gris); }
+.ayuda { margin: 0.45rem 0 0; font-size: 0.92rem; color: var(--tinta); }
 
 /* mensajes, con dibujo para que no dependan del color */
 .mensaje { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0 0 0.9rem; padding: 0.7rem 0.8rem; border-radius: 10px; background: #fff; font-weight: 600; }
@@ -153,9 +153,6 @@ h1:focus, h2:focus { outline: none; }
   cursor: pointer;
 }
 .acciones { display: grid; gap: 0.5rem; }
-.progreso { display: flex; gap: 0.35rem; margin: 0 0 0.6rem; }
-.progreso span { flex: 1; height: 0.4rem; border-radius: 0.2rem; background: #ddd6cf; }
-.progreso span.hecho { background: var(--morado); }
 
 /* resumen final, pensado para que quepa en un pantallazo */
 /* las cuatro fichas tienen que caber en un pantallazo de un celular común */
@@ -165,7 +162,7 @@ h1:focus, h2:focus { outline: none; }
 .item .cita { margin: 0; font-size: 0.95rem; font-weight: 600; line-height: 1.22; overflow-wrap: anywhere; }
 .item .elegido { margin: 0; font-size: 0.9rem; line-height: 1.25; }
 .item .elegido strong { font-weight: 600; }
-.item .curso { margin: 0; font-size: 0.88rem; line-height: 1.25; color: var(--gris); overflow-wrap: anywhere; }
+.item .curso { margin: 0; font-size: 0.88rem; line-height: 1.25; overflow-wrap: anywhere; }
 /* lo que quedó va en tinta y sin color de bien o mal: no es la respuesta correcta, es lo que pasó */
 .quedo-corto { flex: none; padding: 0.1rem 0.45rem; border-radius: 6px; background: var(--papel); font-size: 0.85rem; font-weight: 600; }
 #vista-final .titulo { margin-bottom: 0.6rem; }
@@ -178,6 +175,8 @@ h1:focus, h2:focus { outline: none; }
 
 .ejemplos { display: grid; gap: 0.6rem; margin: 0 0 1rem; }
 .ejemplo { display: grid; gap: 0.25rem; padding: 0.75rem 0.85rem; border-radius: 12px; background: var(--crema); }
+/* a este tamaño el rosa sobre crema se lee como texto grande */
+.ejemplo .tipo-ejemplo { font-size: 1.17rem; }
 .ejemplo .tipo-ejemplo[data-cual="no"] { color: var(--rosa); }
 .ejemplo .tipo-ejemplo[data-cual="si"] { color: var(--azul); }
 .ejemplo .cita { margin: 0; font-weight: 600; line-height: 1.3; }
@@ -192,6 +191,20 @@ h1:focus, h2:focus { outline: none; }
 }
 .pantallazo { margin: 0 0 0.9rem; padding: 0.8rem 0.9rem; border-radius: 12px; background: var(--morado); color: var(--crema); font-weight: 600; }
 .pie { margin: 1.4rem 0 0; font-size: 0.85rem; color: var(--gris); }
+
+/* preguntas para cerrar: al responder, cada opción muestra si era correcta y por qué */
+.cierre .enunciado { clear: both; margin: 0 0 0.25rem; font-size: 1.02rem; font-weight: 600; line-height: 1.3; }
+.cierre .instruccion { margin: 0 0 0.6rem; font-size: 0.92rem; }
+.opcion.revisada { align-items: start; cursor: default; }
+.opcion.revisada.marcada { border: 2px solid var(--morado); }
+.opcion.revisada .nombre { display: grid; gap: 0.2rem; }
+.veredicto { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.2rem; font-size: 0.9rem; font-weight: 600; }
+.veredicto svg, .titular svg { flex: none; }
+.veredicto.si svg, .titular.si svg { color: var(--azul); }
+.veredicto.no svg, .titular.no svg { color: var(--rosa); }
+.explicacion-opcion { font-size: 0.9rem; line-height: 1.3; }
+.titular { display: flex; align-items: center; gap: 0.4rem; margin: 0.7rem 0 0; font-weight: 600; }
+.aviso-cierre { margin: 0.6rem 0 0; font-size: 0.92rem; font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
@@ -212,7 +225,6 @@ h1:focus, h2:focus { outline: none; }
   </section>
 
   <section id="vista-ficha" hidden>
-    <div class="progreso" id="progreso" aria-hidden="true"></div>
     <h1 class="titulo" id="titulo-ficha" tabindex="-1"></h1>
     <div class="ficha" aria-label="Así llegó la ficha">
       <div class="fila"><span class="rotulo">Meta</span><span class="valor" id="ficha-meta"></span></div>
@@ -240,7 +252,7 @@ h1:focus, h2:focus { outline: none; }
 
   <section id="vista-final" hidden>
     <h1 class="titulo" tabindex="-1">Nuestras cuatro fichas</h1>
-    <p class="pantallazo">Tomen un pantallazo de esta pantalla y compártanlo con quien dirige la sesión.</p>
+    <p class="pantallazo">Tomen un pantallazo y compártanlo con quien dirige la sesión.</p>
     <ol class="resumen" id="resumen"></ol>
     <div class="acciones" id="acciones-revelar">
       <button class="boton" type="button" id="revelar">Ver lo que quedó registrado en 2025</button>
@@ -250,6 +262,8 @@ h1:focus, h2:focus { outline: none; }
       <ol class="explicaciones" id="explicaciones"></ol>
       <h2 class="subtitulo">Así no y así sí</h2>
       <div class="ejemplos" id="ejemplos"></div>
+      <h2 class="subtitulo">Cuatro preguntas para cerrar</h2>
+      <div id="preguntas-cierre"></div>
     </div>
     <div class="acciones">
       <button class="enlace" type="button" id="cambiar">Cambiar una respuesta</button>
@@ -260,16 +274,17 @@ h1:focus, h2:focus { outline: none; }
 </main>
 
 <script>
-const CONFIG = {"fichas": [{"id": "mascotas", "meta": "Sistema Distrital de Cuidado", "actividad": "Inclusión social y productiva", "descripcion": "FORMACION - TENENCIA RESPONSABLE DE MASCOTAS", "opciones": [{"letra": "A", "texto": "7. Talleres informativos en prevención"}, {"letra": "B", "texto": "11. Aprovechamiento del tiempo libre con énfasis en intereses juveniles"}, {"letra": "C", "texto": "17. Formación en emprendimiento y empleabilidad"}, {"letra": "D", "texto": "18. Orientación socio-ocupacional dirigida a jóvenes"}, {"letra": "E", "texto": "La devuelvo a quien la llenó"}], "letraDevolver": "E", "letraQuedo": "C", "quedoTexto": "17. Formación en emprendimiento y empleabilidad", "numeroQuedo": "17", "quePaso": "Las dos fichas con esta descripción se cargaron en 17. En SIRBE quedaron 51 atenciones con el nombre «Formación tenencia responsable de mascotas», las mismas que suman esas dos fichas."}, {"id": "taller", "meta": "Salud mental", "actividad": "Salud mental", "descripcion": "TALLER", "opciones": [{"letra": "A", "texto": "7. Talleres informativos en prevención"}, {"letra": "B", "texto": "8. Acompañamiento y orientación psicosocial"}, {"letra": "C", "texto": "9. Cuidado frente al consumo responsable de SPA"}, {"letra": "D", "texto": "10. Centros de escucha"}, {"letra": "E", "texto": "La devuelvo a quien la llenó"}], "letraDevolver": "E", "letraQuedo": "B", "quedoTexto": "8. Acompañamiento y orientación psicosocial", "numeroQuedo": "8", "quePaso": "Se cargó en 8. Ese mismo mes, en la misma Casa, otras dos fichas decían solo «TALLER» y quedaron en 7 y en 9. En SIRBE hay 113 y 86 atenciones registradas con la actividad «Taller» que no se pudieron ubicar en ningún eje."}, {"id": "metodologia", "meta": "Sistema Distrital de Cuidado", "actividad": "Salud mental (Bienestar)", "descripcion": "Taller Metodologia Cuidado en palabras", "opciones": [{"letra": "A", "texto": "7. Talleres informativos en prevención"}, {"letra": "B", "texto": "8. Acompañamiento y orientación psicosocial"}, {"letra": "C", "texto": "18. Orientación socio-ocupacional dirigida a jóvenes"}, {"letra": "D", "texto": "23. Escenarios de diálogos intergeneracionales y de saberes"}, {"letra": "E", "texto": "La devuelvo a quien la llenó"}], "letraDevolver": "E", "letraQuedo": "B", "quedoTexto": "8. Acompañamiento y orientación psicosocial", "numeroQuedo": "8", "quePaso": "Se cargó en 8. «Cuidado en palabras» es el nombre del programa y no dice de qué trató. En 2025, las 22 actividades que mencionan «metodología» quedaron en cuatro tipos distintos y 4 sin tipo."}, {"id": "danza", "meta": "Sistema Distrital de Cuidado", "actividad": "Inclusión social y productiva", "descripcion": "Clases de danza", "opciones": [{"letra": "A", "texto": "11. Aprovechamiento del tiempo libre con énfasis en intereses juveniles"}, {"letra": "B", "texto": "13. Formación artística focalizada"}, {"letra": "C", "texto": "17. Formación en emprendimiento y empleabilidad"}, {"letra": "D", "texto": "18. Orientación socio-ocupacional dirigida a jóvenes"}, {"letra": "E", "texto": "La devuelvo a quien la llenó"}], "letraDevolver": "E", "letraQuedo": "A", "quedoTexto": "11. Aprovechamiento del tiempo libre con énfasis en intereses juveniles", "numeroQuedo": "11", "quePaso": "Se cargó en 11, aunque la actividad de la ficha decía Inclusión social y productiva. En SIRBE, «Clases artísticas y culturales» quedó en dos actividades distintas, con 199 atenciones en una y 166 en otra."}], "asiNo": [{"texto": "Unidos Logramos Más: Igualdad y Equidad", "porQue": "¿Fue un taller? ¿Sobre qué?"}, {"texto": "MASCULINIDADES", "porQue": "¿Qué se hizo y con quién?"}], "asiSi": [{"texto": "Se realiza taller Palabras que cuidan como apertura a actividad de prevención de consumo de sustancias psicoactivas con jóvenes asistentes a la casa de Juventud de Jóvenes con Oportunidades.", "porQue": "Dice qué se hizo, sobre qué tema y con quién."}, {"texto": "Se realiza taller de bienestar de nuevas masculinidades con los estudiantes de la Universidad Sergio Arboleda", "porQue": "El mismo tema de «MASCULINIDADES», contado completo."}], "fuente": "Fichas: Formatos de entrega SIRBE 2025 de las Casas de Juventud. Cifras: SIRBE, Casas de Juventud, atenciones de junio de 2024 a diciembre de 2025. Revisión de febrero de 2026."};
-const CLAVE = "fichas-sirbe-2026-12";
+const CONFIG = {"fichas": [{"id": "mascotas", "meta": "Sistema Distrital de Cuidado", "actividad": "Inclusión social y productiva", "descripcion": "FORMACION - TENENCIA RESPONSABLE DE MASCOTAS", "opciones": [{"letra": "A", "texto": "7. Talleres informativos en prevención"}, {"letra": "B", "texto": "11. Aprovechamiento del tiempo libre con énfasis en intereses juveniles"}, {"letra": "C", "texto": "17. Formación en emprendimiento y empleabilidad"}, {"letra": "D", "texto": "18. Orientación socio-ocupacional dirigida a jóvenes"}, {"letra": "E", "texto": "La devuelvo a quien la llenó"}], "letraDevolver": "E", "letraQuedo": "C", "quedoTexto": "17. Formación en emprendimiento y empleabilidad", "numeroQuedo": "17", "quePaso": "Las dos fichas con esta descripción se cargaron en 17. En SIRBE quedaron 51 atenciones con el nombre «Formación tenencia responsable de mascotas», las mismas que suman esas dos fichas."}, {"id": "taller", "meta": "Salud mental", "actividad": "Salud mental", "descripcion": "TALLER", "opciones": [{"letra": "A", "texto": "7. Talleres informativos en prevención"}, {"letra": "B", "texto": "8. Acompañamiento y orientación psicosocial"}, {"letra": "C", "texto": "9. Cuidado frente al consumo responsable de SPA"}, {"letra": "D", "texto": "10. Centros de escucha"}, {"letra": "E", "texto": "La devuelvo a quien la llenó"}], "letraDevolver": "E", "letraQuedo": "B", "quedoTexto": "8. Acompañamiento y orientación psicosocial", "numeroQuedo": "8", "quePaso": "Se cargó en 8. Ese mismo mes, en la misma Casa, otras dos fichas decían solo «TALLER» y quedaron en 7 y en 9. En SIRBE hay 113 y 86 atenciones registradas con la actividad «Taller» que no se pudieron ubicar en ningún eje."}, {"id": "metodologia", "meta": "Sistema Distrital de Cuidado", "actividad": "Salud mental (Bienestar)", "descripcion": "Taller Metodologia Cuidado en palabras", "opciones": [{"letra": "A", "texto": "7. Talleres informativos en prevención"}, {"letra": "B", "texto": "8. Acompañamiento y orientación psicosocial"}, {"letra": "C", "texto": "18. Orientación socio-ocupacional dirigida a jóvenes"}, {"letra": "D", "texto": "23. Escenarios de diálogos intergeneracionales y de saberes"}, {"letra": "E", "texto": "La devuelvo a quien la llenó"}], "letraDevolver": "E", "letraQuedo": "B", "quedoTexto": "8. Acompañamiento y orientación psicosocial", "numeroQuedo": "8", "quePaso": "Se cargó en 8. «Cuidado en palabras» es el nombre del programa y no dice de qué trató. De las 22 actividades de 2025 que mencionan «metodología», 18 quedaron repartidas en cuatro tipos distintos y 4 quedaron sin tipo."}, {"id": "danza", "meta": "Sistema Distrital de Cuidado", "actividad": "Inclusión social y productiva", "descripcion": "Clases de danza", "opciones": [{"letra": "A", "texto": "11. Aprovechamiento del tiempo libre con énfasis en intereses juveniles"}, {"letra": "B", "texto": "13. Formación artística focalizada"}, {"letra": "C", "texto": "17. Formación en emprendimiento y empleabilidad"}, {"letra": "D", "texto": "18. Orientación socio-ocupacional dirigida a jóvenes"}, {"letra": "E", "texto": "La devuelvo a quien la llenó"}], "letraDevolver": "E", "letraQuedo": "A", "quedoTexto": "11. Aprovechamiento del tiempo libre con énfasis en intereses juveniles", "numeroQuedo": "11", "quePaso": "Se cargó en 11, aunque la actividad de la ficha decía Inclusión social y productiva. En SIRBE, «Clases artísticas y culturales» quedó en dos actividades distintas, con 199 atenciones en una y 166 en otra."}], "asiNo": [{"texto": "Unidos Logramos Más: Igualdad y Equidad", "porQue": "¿Fue un taller? ¿Sobre qué?"}, {"texto": "MASCULINIDADES", "porQue": "¿Qué se hizo y con quién?"}], "asiSi": [{"texto": "Se realiza taller Palabras que cuidan como apertura a actividad de prevención de consumo de sustancias psicoactivas con jóvenes asistentes a la casa de Juventud de Jóvenes con Oportunidades.", "porQue": "Dice qué se hizo, sobre qué tema y con quién."}, {"texto": "Se realiza taller de bienestar de nuevas masculinidades con los estudiantes de la Universidad Sergio Arboleda", "porQue": "El mismo tema de «MASCULINIDADES», contado completo."}], "preguntas": [{"id": "usos", "multiple": true, "pregunta": "¿Para qué sirve lo que ustedes cargan en SIRBE?", "opciones": [{"letra": "A", "texto": "Reportar los productos de la política pública", "correcta": true, "explicacion": "Cada atención cargada se suma a lo que reporta la Subdirección."}, {"letra": "B", "texto": "Responder lo que nos preguntan, como el Concejo o un derecho de petición", "correcta": true, "explicacion": "Las respuestas salen de lo que quedó registrado."}, {"letra": "C", "texto": "Hacer un ranking de las Casas", "correcta": false, "explicacion": "Las cifras no son para comparar Casas. Son para saber qué pasa con la oferta."}, {"letra": "D", "texto": "Saber qué funciona", "correcta": true, "explicacion": "Si la ficha dice qué se hizo, se puede ver qué oferta llega a quién."}, {"letra": "E", "texto": "Planear la oferta de 2027", "correcta": true, "explicacion": "Con lo de este año se decide qué sigue y dónde hace falta."}]}, {"id": "cartografia", "multiple": false, "pregunta": "Un equipo territorial hace una jornada de cartografía corporal y territorial para socializar los ejes de la Política Pública Distrital de Juventud. ¿En qué tipo de actividad va?", "opciones": [{"letra": "A", "texto": "3. Socialización de política pública de juventud", "correcta": true, "explicacion": "La cartografía es la forma de trabajar. Lo que busca la jornada es dar a conocer la política, y eso es el tipo 3."}, {"letra": "B", "texto": "4. Derechos Humanos y promoción a la participación", "correcta": false, "explicacion": "La jornada toca la participación, pero su objetivo es socializar la política."}, {"letra": "C", "texto": "8. Acompañamiento y orientación psicosocial", "correcta": false, "explicacion": "Trabajar con el cuerpo no vuelve la jornada un acompañamiento psicosocial."}, {"letra": "D", "texto": "16. Salas TIC para el fortalecimiento de habilidades y capacidades juveniles", "correcta": false, "explicacion": "El 16 es para las salas TIC y las habilidades digitales."}]}, {"id": "siglas", "multiple": false, "pregunta": "Les llega una ficha cuya descripción dice «Taller PPJ». ¿Qué hacen?", "opciones": [{"letra": "A", "texto": "La registro tal como llegó", "correcta": false, "explicacion": "El acta SIRBE 2026-1 pide escribir las palabras completas, Política Pública de Juventud y no PPJ."}, {"letra": "B", "texto": "La registro y cambio PPJ por Política Pública de Juventud", "correcta": false, "explicacion": "Las palabras completas van, pero «Taller de Política Pública de Juventud» todavía no dice qué se hizo ni con quién."}, {"letra": "C", "texto": "Le pregunto a quien la llenó o se la devuelvo", "correcta": true, "explicacion": "El acta dice que pueden devolver una ficha mal diligenciada. Así la descripción llega completa y sin siglas."}]}, {"id": "beneficios", "multiple": true, "pregunta": "¿Qué beneficios trae una cultura del dato sólida en las Casas de Juventud?", "opciones": [{"letra": "A", "texto": "Mostrar ante los comités de política pública lo que logra el servicio con cada población", "correcta": true, "explicacion": "Si la ficha dice con quién se hizo la actividad, se puede contar con enfoque diferencial."}, {"letra": "B", "texto": "Orientar las decisiones y la planeación de la oferta según las necesidades del territorio", "correcta": true, "explicacion": "Con lo que queda registrado se decide qué oferta sigue y dónde hace falta."}, {"letra": "C", "texto": "Reemplazar los diagnósticos de los equipos con decisiones automáticas", "correcta": false, "explicacion": "Los datos ayudan a decidir, pero no reemplazan el criterio ni los diagnósticos de los equipos."}, {"letra": "D", "texto": "Rendir cuentas a la ciudadanía y a los organismos de seguimiento con cifras depuradas y veraces", "correcta": true, "explicacion": "Las cifras que se reportan salen de lo que ustedes cargan."}]}], "fuente": "Fichas y conteos de 2025, formatos de entrega SIRBE 2025 de las Casas de Juventud. Cifras de SIRBE, Casas de Juventud, atenciones de junio de 2024 a diciembre de 2025. Revisión de febrero de 2026."};
+const CLAVE = "fichas-casas-juventud-2026-12";
 const fichas = CONFIG.fichas;
 
 // lo que escogió la pareja, guardado solo en este celular
-let estado = { paso: "inicio", actual: 0, respuestas: {}, revelado: false };
+let estado = { paso: "inicio", actual: 0, respuestas: {}, revelado: false, preguntas: {} };
 try {
   const guardado = JSON.parse(localStorage.getItem(CLAVE) || "null");
   if (guardado && guardado.respuestas) estado = Object.assign(estado, guardado);
 } catch (e) { /* sin memoria del celular se empieza de cero */ }
+if (!estado.preguntas) estado.preguntas = {};
 
 function guardar() {
   try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) { /* no pasa nada */ }
@@ -301,11 +316,6 @@ function pintarFicha() {
   const i = estado.actual;
   const f = fichas[i];
   const r = estado.respuestas[f.id] || {};
-  $("progreso").replaceChildren(...fichas.map((_, j) => {
-    const s = document.createElement("span");
-    if (j <= i) s.className = "hecho";
-    return s;
-  }));
   texto($("titulo-ficha"), `Ficha ${i + 1} de ${fichas.length}`);
   texto($("ficha-meta"), f.meta);
   texto($("ficha-actividad"), f.actividad);
@@ -385,6 +395,7 @@ function pintarFinal() {
     ...CONFIG.asiSi.map((e) => ejemplo("Así sí", "si", e)),
   );
   texto($("fuente"), CONFIG.fuente);
+  pintarPreguntas();
 }
 
 function ejemplo(rotulo, cual, e) {
@@ -392,6 +403,104 @@ function ejemplo(rotulo, cual, e) {
   const r = crear("span", "rotulo tipo-ejemplo", rotulo);
   r.dataset.cual = cual;
   caja.append(r, crear("p", "cita", `«${e.texto}»`), crear("p", "por-que", e.porQue));
+  return caja;
+}
+
+// dibujo de chulo o equis, para que el resultado no dependa solo del color
+function icono(bien) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("width", "16");
+  svg.setAttribute("height", "16");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("aria-hidden", "true");
+  const trazo = document.createElementNS(ns, "path");
+  trazo.setAttribute("d", bien ? "M3 8.5l3.2 3.2L13 4.8" : "M4 4l8 8M12 4l-8 8");
+  trazo.setAttribute("fill", "none");
+  trazo.setAttribute("stroke", "currentColor");
+  trazo.setAttribute("stroke-width", "2.2");
+  trazo.setAttribute("stroke-linecap", "round");
+  trazo.setAttribute("stroke-linejoin", "round");
+  svg.append(trazo);
+  return svg;
+}
+
+function pintarPreguntas() {
+  $("preguntas-cierre").replaceChildren(...CONFIG.preguntas.map(preguntaCierre));
+}
+
+// las de una respuesta se revisan al tocar; las de varias, con el botón Revisar
+function preguntaCierre(q, n) {
+  const r = estado.preguntas[q.id] || { marcadas: [], revisada: false };
+  const caja = crear("fieldset", "pregunta cierre");
+  caja.append(crear("legend", "", `Pregunta ${n + 1} de ${CONFIG.preguntas.length}`));
+  caja.append(crear("p", "enunciado", q.pregunta));
+  caja.append(crear("p", "instruccion", q.multiple ? "Marquen todas las que correspondan." : "Escojan una."));
+  const lista = crear("div", "opciones");
+  q.opciones.forEach((o) => {
+    const etiqueta = crear("label", "opcion");
+    const entrada = document.createElement("input");
+    entrada.type = q.multiple ? "checkbox" : "radio";
+    entrada.name = "cierre-" + q.id;
+    entrada.value = o.letra;
+    entrada.checked = r.marcadas.indexOf(o.letra) >= 0;
+    entrada.disabled = r.revisada;
+    const cuerpo = crear("span", "nombre");
+    cuerpo.append(crear("span", "", o.texto));
+    if (r.revisada) {
+      etiqueta.classList.add("revisada");
+      if (entrada.checked) etiqueta.classList.add("marcada");
+      const veredicto = crear("span", "veredicto " + (o.correcta ? "si" : "no"));
+      veredicto.append(icono(o.correcta), document.createTextNode(
+        (o.correcta ? "Correcta" : "Incorrecta") + (entrada.checked ? " · Su respuesta" : "")));
+      cuerpo.append(veredicto, crear("span", "explicacion-opcion", o.explicacion));
+    } else if (entrada.checked) {
+      etiqueta.classList.add("elegida");
+    }
+    entrada.addEventListener("change", () => {
+      const marcadas = Array.prototype.map.call(lista.querySelectorAll("input:checked"), (x) => x.value);
+      estado.preguntas[q.id] = { marcadas: marcadas, revisada: !q.multiple };
+      guardar();
+      if (q.multiple) {
+        lista.querySelectorAll(".opcion").forEach((nodo) => nodo.classList.toggle("elegida", nodo.querySelector("input").checked));
+      } else {
+        pintarPreguntas();
+      }
+    });
+    etiqueta.append(entrada, crear("span", "letra", o.letra), cuerpo);
+    lista.append(etiqueta);
+  });
+  caja.append(lista);
+  if (r.revisada && !q.multiple) {
+    const elegida = q.opciones.filter((o) => o.letra === r.marcadas[0])[0];
+    const bien = Boolean(elegida && elegida.correcta);
+    const titular = crear("p", "titular " + (bien ? "si" : "no"));
+    titular.append(icono(bien), document.createTextNode(bien ? "Respuesta correcta" : "No exactamente"));
+    caja.append(titular);
+  }
+  const aviso = crear("p", "aviso-cierre", "Marquen al menos una.");
+  aviso.hidden = true;
+  caja.append(aviso);
+  const acciones = crear("div", "acciones");
+  if (q.multiple && !r.revisada) {
+    const revisar = crear("button", "boton", "Revisar");
+    revisar.type = "button";
+    revisar.addEventListener("click", () => {
+      const actual = estado.preguntas[q.id] || { marcadas: [] };
+      if (!actual.marcadas.length) { aviso.hidden = false; return; }
+      estado.preguntas[q.id] = { marcadas: actual.marcadas, revisada: true };
+      guardar();
+      pintarPreguntas();
+    });
+    acciones.append(revisar);
+  }
+  if (r.revisada) {
+    const otra = crear("button", "enlace", "Intentar de nuevo");
+    otra.type = "button";
+    otra.addEventListener("click", () => { delete estado.preguntas[q.id]; guardar(); pintarPreguntas(); });
+    acciones.append(otra);
+  }
+  caja.append(acciones);
   return caja;
 }
 
@@ -412,7 +521,7 @@ $("anterior").addEventListener("click", () => { responder(); estado.actual = Mat
 $("revelar").addEventListener("click", () => { estado.revelado = true; guardar(); pintarFinal(); });
 $("cambiar").addEventListener("click", () => { estado.actual = 0; mostrar("ficha"); });
 $("reiniciar").addEventListener("click", () => {
-  estado = { paso: "inicio", actual: 0, respuestas: {}, revelado: false };
+  estado = { paso: "inicio", actual: 0, respuestas: {}, revelado: false, preguntas: {} };
   guardar();
   mostrar("inicio");
 });
